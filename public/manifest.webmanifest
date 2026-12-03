@@ -1,0 +1,31 @@
+{
+  "name": "Smart Kids Story Builder",
+  "short_name": "Smart Kids",
+  "description": "Create magical stories for children",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#cad3ff",
+  "theme_color": "#7839ee",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

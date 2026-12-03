@@ -8,13 +8,14 @@ function BookCoverPage({imageUrl}:any) {
     : imageUrl;
 
   return (
-    <div>
+    <div className='relative h-full w-full'>
         <Image 
           src={src} 
           alt='cover' 
           width={500} 
           height={500}
-          className='object-cover h-[500px] w-[500px]'
+          sizes='(max-width: 480px) 100vw, 500px'
+          className='h-full w-full object-cover'
         />
     </div>
   )

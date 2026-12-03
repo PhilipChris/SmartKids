@@ -60,6 +60,7 @@ function ViewStory({ params }) {
             className='mt-4'
             useMouseEvents={false}
             ref={bookRef}
+            onFlip={(event) => setCount(Number(event.data))}
           >
             <div>
               <BookCoverPage imageUrl={story?.coverImage} />
@@ -74,24 +75,22 @@ function ViewStory({ params }) {
             </div>
           </HTMLFlipBook>
 
-          {count != 0 && (
+          {count > 0 && (
             <div
               className='absolute -left-4 md:-left-5 top-[45%] cursor-pointer'
               onClick={() => {
                 bookRef.current.pageFlip().flipPrev();
-                setCount(count - 1);
               }}
             >
               <IoIosArrowDropleftCircle className='text-[35px] md:text-[40px] text-primary' />
             </div>
           )}
 
-          {count != (story?.output?.chapters?.length) && (
+          {count < (story.output?.chapters?.length ?? 0) + 1 && (
             <div
               className='absolute -right-4 md:right-0 top-[45%] cursor-pointer'
               onClick={() => {
                 bookRef.current.pageFlip().flipNext();
-                setCount(count + 1);
               }}
             >
               <IoIosArrowDroprightCircle className='text-[35px] md:text-[40px] text-primary' />

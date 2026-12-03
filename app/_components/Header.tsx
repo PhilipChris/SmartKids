@@ -21,12 +21,12 @@ function Header() {
         { name:'Home', path:'/' },
         { name:'Create Story', path:'/create-story' },
         { name:'Explore Stories', path:'/explore' },
-        { name:'Contact Us', path:'/contact-us' }
+        { name:'Contact Us', path:'/contact' }
     ]
     const [isMenuOpen,setIsMenuOpen]=useState(false);
 
   return (
-    <Navbar maxWidth='full' onMenuOpenChange={setIsMenuOpen}>
+    <Navbar maxWidth='full' isBlurred={false} onMenuOpenChange={setIsMenuOpen}>
         <NavbarContent>
             <NavbarMenuToggle
                 aria-label={isMenuOpen?"Close menu":"Open menu"}
@@ -55,7 +55,7 @@ function Header() {
             <UserButton/>
         </NavbarContent>
 
-        <NavbarMenu>
+        <NavbarMenu className='z-50 !top-[72px] !bottom-auto !h-auto max-h-[calc(100dvh-72px)] bg-indigo-50 overflow-y-auto'>
             {MenuList.map((item) => (
                 <NavbarMenuItem key={item.path} className='py-2'>
                     <Link href={item.path} className='text-xl text-primary font-medium'>
