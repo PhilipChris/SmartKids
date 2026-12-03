@@ -66,7 +66,7 @@ function ViewStory({ params }) {
               <BookCoverPage imageUrl={story?.coverImage} />
             </div>
             {story.output?.chapters?.map((chapter, index) => (
-              <div key={index} className='bg-white p-5 md:p-10 border h-full overflow-auto'>
+              <div key={index} className='bg-white p-3 sm:p-5 md:p-10 border h-full overflow-hidden'>
                 <StoryPages storyChapter={chapter} />
               </div>
             ))}

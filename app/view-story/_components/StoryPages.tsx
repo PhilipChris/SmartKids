@@ -9,11 +9,14 @@ function StoryPages({storyChapter}:any) {
     synth.speak(textToSpeech);
   }
   return (
-    <div>
-        <h2 className='text-2xl fontbold text-primary flex justify-between'>{storyChapter?.chapter_title}
-        <span className='text-3xl cursor-pointer' onClick={()=>playSpeech(storyChapter?.chapter_text)}><MdPlayCircleFilled /></span>
+    <div className='h-full min-h-0 flex flex-col'>
+        <h2 className='flex shrink-0 items-center justify-between gap-2 text-base sm:text-xl md:text-2xl font-bold text-primary'>
+          <span className='break-words'>{storyChapter?.chapter_title}</span>
+          <span className='shrink-0 cursor-pointer text-2xl sm:text-3xl' onClick={()=>playSpeech(storyChapter?.chapter_text)}><MdPlayCircleFilled /></span>
         </h2>
-        <p className='text-lg p-10 mt-3 rounded-lg bg-slate-100 line-clamp-[10]'>{storyChapter?.chapter_text}</p>
+        <p className='mt-2 min-h-0 flex-1 overflow-y-auto break-words rounded-lg bg-slate-100 p-3 text-sm leading-5 sm:p-5 sm:text-base sm:leading-6 md:p-6 md:text-lg md:leading-7'>
+          {storyChapter?.chapter_text}
+        </p>
     </div>
   )
 }
