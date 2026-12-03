@@ -28,7 +28,7 @@ export default function ContactPage() {
             />
           </label>
           <label className="block font-medium text-gray-700">
-            Message
+            Messages
             <textarea
               rows={5}
               disabled
