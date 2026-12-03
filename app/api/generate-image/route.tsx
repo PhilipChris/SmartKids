@@ -21,6 +21,6 @@ export async function POST(req: NextRequest) {
 
     // Return local cover image while Replicate is disabled
     return NextResponse.json({
-        imageUrl: "/bookcover2.jpg"
+        imageUrl: "/bookcover2.JPG"
     });
 }

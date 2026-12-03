@@ -2,9 +2,9 @@ import Image from 'next/image'
 import React from 'react'
 
 function BookCoverPage({imageUrl}:any) {
-  // Use local cover when no real image is available
-  const src = (!imageUrl || imageUrl.includes('placeholder'))
-    ? '/bookcover2.jpg'
+  const isLocalFallback = imageUrl?.toLowerCase() === '/bookcover2.jpg';
+  const src = (!imageUrl || imageUrl.includes('placeholder') || isLocalFallback)
+    ? '/bookcover2.JPG'
     : imageUrl;
 
   return (
