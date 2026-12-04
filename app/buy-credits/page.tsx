@@ -122,8 +122,8 @@ function BuyCredits() {
                                 : 'Select a Package'}
                         </button>
                         <p className='text-sm text-gray-600 text-center max-w-sm'>
-                          Or Transfer to this account <span className='font-semibold'>0138237753</span> Christopher Philip GTB and Story Credit Account will be credited
-                        </p>
+                          Or Transfer to this account <span className='font-semibold'>0138237753</span> Christopher Philip GTB and Story Credit will be credited
+</p>
                     </div>
                 </div>
             </div>
