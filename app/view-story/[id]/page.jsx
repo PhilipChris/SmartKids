@@ -7,6 +7,7 @@ import HTMLFlipBook from 'react-pageflip';
 import BookCoverPage from '../_components/BookCoverPage'
 import StoryPages from '../_components/StoryPages'
 import LastPage from '../_components/LastPage'
+import StoryQuiz from '../_components/StoryQuiz'
 import { Button } from '@nextui-org/button'
 import { IoIosArrowDroprightCircle, IoIosArrowDropleftCircle } from "react-icons/io";
 
@@ -73,6 +74,14 @@ function ViewStory({ params }) {
             <div>
               <LastPage lesson={story.output?.lesson} />
             </div>
+            <div className='bg-white p-3 sm:p-5 md:p-8 border h-full overflow-hidden'>
+              <StoryQuiz
+                story={story.output?.chapters
+                  ?.map((chapter) => `${chapter.chapter_title ?? ''}\n${chapter.chapter_text ?? ''}`)
+                  .join('\n\n') ?? ''}
+                ageGroup={story.ageGroup}
+              />
+            </div>
           </HTMLFlipBook>
 
           {count > 0 && (
@@ -86,7 +95,7 @@ function ViewStory({ params }) {
             </div>
           )}
 
-          {count < (story.output?.chapters?.length ?? 0) + 1 && (
+          {count < (story.output?.chapters?.length ?? 0) + 2 && (
             <div
               className='absolute -right-4 md:right-0 top-[45%] cursor-pointer'
               onClick={() => {
