@@ -11,6 +11,7 @@ import Script from 'next/script';
 
 const PAYSTACK_PUBLIC_KEY = process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!;
 
+
 function BuyCredits() {
     const Options = [
         { id: 1, price: 2000, credits: 10 },
